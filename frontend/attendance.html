@@ -1,0 +1,288 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMS - Attendance</title>
+
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <style>
+        body {
+            background: #ffffff;
+            color: #000000;
+            font-family: Arial, sans-serif;
+        }
+
+        .attendance-page {
+            padding: 20px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .attendance-page .card {
+            background: #ffffff;
+            border: 1px solid #cccccc;
+            border-radius: 0;
+            padding: 18px;
+            box-shadow: none;
+        }
+
+        .page-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #cccccc;
+        }
+
+        h2, h3, p, label {
+            color: #000000;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .summary-value {
+            font-size: 25px;
+            font-weight: bold;
+            color: #000000;
+            margin-top: 10px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-label {
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .form-control {
+            width: 100%;
+            box-sizing: border-box;
+            min-height: 40px;
+            padding: 9px;
+            border: 1px solid #999999;
+            border-radius: 0;
+            background: #ffffff;
+            color: #000000;
+        }
+
+        button, .btn {
+            display: inline-block;
+            padding: 9px 15px;
+            background: #ffffff;
+            color: #000000;
+            border: 1px solid #000000;
+            border-radius: 0;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        button:hover, .btn:hover {
+            background: #eeeeee;
+        }
+
+        .filters-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            align-items: end;
+        }
+
+        #attendanceSheet {
+            overflow-x: auto;
+            min-height: 150px;
+            margin-bottom: 20px;
+        }
+
+        #attendanceSheet table {
+            width: 100%;
+            min-width: 600px;
+            border-collapse: collapse;
+        }
+
+        #attendanceSheet th,
+        #attendanceSheet td {
+            padding: 12px;
+            text-align: left;
+            border: 1px solid #cccccc;
+            color: #000000;
+        }
+
+        #attendanceSheet th {
+            background: #eeeeee;
+            font-weight: bold;
+        }
+
+        #attendanceSheet input,
+        #attendanceSheet select {
+            padding: 8px;
+            border: 1px solid #999999;
+            background: #ffffff;
+            color: #000000;
+            max-width: 100%;
+        }
+
+        .attendance-status {
+            min-width: 125px;
+        }
+
+        @media (max-width: 600px) {
+            .attendance-page {
+                padding: 12px;
+            }
+
+            .attendance-page .card {
+                padding: 12px;
+            }
+
+            .page-header {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .filters-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<main class="attendance-page">
+
+    <!-- Page Header -->
+    <div class="page-header">
+
+        <div>
+            <h2>Attendance</h2>
+            <p>Record, manage and review student attendance</p>
+        </div>
+
+        <a href="dashboard.html" class="btn">
+            Back to Dashboard
+        </a>
+
+    </div>
+
+    <!-- Attendance Summary -->
+    <div class="summary-grid">
+
+        <div class="card">
+            <p>Total Students</p>
+            <div id="attTotalStudents" class="summary-value">—</div>
+        </div>
+
+        <div class="card">
+            <p>Present</p>
+            <div id="attPresentCount" class="summary-value">—</div>
+        </div>
+
+        <div class="card">
+            <p>Absent</p>
+            <div id="attAbsentCount" class="summary-value">—</div>
+        </div>
+
+        <div class="card">
+            <p>Attendance Rate</p>
+            <div id="attRate" class="summary-value">—</div>
+        </div>
+
+    </div>
+
+    <!-- Attendance Session -->
+    <section class="card" style="margin-bottom:25px;">
+
+        <div style="margin-bottom:20px;">
+            <h3>Attendance Session</h3>
+            <p>
+                Select a course and date to load its student attendance sheet.
+            </p>
+        </div>
+
+        <div class="filters-grid">
+
+            <div class="form-group">
+                <label for="attCourse" class="form-label">
+                    Course
+                </label>
+
+                <select id="attCourse" class="form-control">
+                    <option value="">Loading courses...</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="attDate" class="form-label">
+                    Session Date
+                </label>
+
+                <input
+                    type="date"
+                    id="attDate"
+                    class="form-control"
+                >
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Student Attendance Sheet Header -->
+    <div style="display:flex;
+                align-items:center;
+                justify-content:space-between;
+                gap:12px;
+                flex-wrap:wrap;
+                margin-bottom:15px;">
+
+        <div>
+            <h3>Student Attendance Sheet</h3>
+            <p>
+                Mark each student's attendance for the selected session.
+            </p>
+        </div>
+
+        <span id="attSheetStatus">
+            Not loaded
+        </span>
+
+    </div>
+
+    <!-- Attendance Table -->
+    <section class="card" id="attendanceSheet">
+
+        <div style="text-align:center;padding:35px 20px;">
+            <h3>No Attendance Sheet Loaded</h3>
+
+            <p>
+                Select a course and date to begin marking attendance.
+            </p>
+        </div>
+
+    </section>
+
+</main>
+
+<!-- JavaScript -->
+<script src="js/api.js"></script>
+<script src="js/attendance.js"></script>
+
+</body>
+</html>

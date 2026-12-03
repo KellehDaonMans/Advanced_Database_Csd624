@@ -1,0 +1,525 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMS - Dashboard</title>
+
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #f4f6fa;
+            color: #263445;
+            font-family: Arial, sans-serif;
+        }
+
+        .app-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 245px;
+            min-width: 245px;
+            background: #172b4d;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .sidebar__brand {
+            padding: 24px 20px;
+            border-bottom: 1px solid #304463;
+            font-size: 21px;
+            font-weight: bold;
+        }
+
+        .brand-name {
+            color: #ffffff;
+        }
+
+        .sidebar__nav {
+            padding: 18px 12px;
+            flex: 1;
+        }
+
+        .nav-link {
+            display: block;
+            padding: 13px 15px;
+            margin-bottom: 6px;
+            color: #dce5f1;
+            text-decoration: none;
+            border-radius: 6px;
+            transition: background 0.2s;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: #294d7b;
+            color: #ffffff;
+        }
+
+        .sidebar__footer {
+            padding: 18px;
+            border-top: 1px solid #304463;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .user-name {
+            color: #ffffff;
+            font-weight: bold;
+        }
+
+        /* Main Container */
+        .app-container {
+            flex: 1;
+            min-width: 0;
+        }
+
+        /* Top Header */
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 18px 25px;
+            background: #ffffff;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .topbar__title h1 {
+            margin: 0 0 5px;
+            font-size: 24px;
+            color: #172b4d;
+        }
+
+        .topbar__breadcrumb {
+            font-size: 13px;
+            color: #7b8798;
+        }
+
+        .topbar__actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .topbar__toggle {
+            display: none;
+            padding: 9px 13px;
+            background: #ffffff;
+            color: #172b4d;
+            border: 1px solid #d0d5dd;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .badge {
+            padding: 8px 12px;
+            background: #e8f1ff;
+            color: #2457a6;
+            border-radius: 5px;
+            font-size: 13px;
+        }
+
+        .avatar {
+            width: 38px;
+            height: 38px;
+            background: #2457a6;
+            color: #ffffff;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 9px 14px;
+            background: #2457a6;
+            color: #ffffff;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #194580;
+        }
+
+        .btn--ghost {
+            background: #2457a6;
+            color: #ffffff;
+        }
+
+        .btn--sm {
+            padding: 8px 12px;
+            font-size: 13px;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 25px;
+            max-width: 1500px;
+            margin: auto;
+        }
+
+        /* KPI Statistics */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            display: flex;
+            align-items: center;
+            padding: 22px;
+            background: #ffffff;
+            border: 1px solid #e5eaf1;
+            border-left: 4px solid #2457a6;
+            border-radius: 8px;
+            box-shadow: 0 2px 7px rgba(0,0,0,0.04);
+        }
+
+        .stat-card:nth-child(2) {
+            border-left-color: #219653;
+        }
+
+        .stat-card:nth-child(3) {
+            border-left-color: #e5a000;
+        }
+
+        .stat-card:nth-child(4) {
+            border-left-color: #8b5cf6;
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: bold;
+            color: #172b4d;
+        }
+
+        .stat-label {
+            margin-top: 7px;
+            color: #778399;
+            font-size: 14px;
+        }
+
+        /* Cards */
+        .card {
+            background: #ffffff;
+            border: 1px solid #e5eaf1;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 7px rgba(0,0,0,0.03);
+            min-width: 0;
+        }
+
+        .card__header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 18px;
+            flex-wrap: wrap;
+        }
+
+        .card__title {
+            font-size: 17px;
+            font-weight: bold;
+            color: #172b4d;
+        }
+
+        /* Charts */
+        .charts-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 18px;
+            margin-bottom: 24px;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            height: 260px;
+        }
+
+        .form-control {
+            padding: 9px;
+            border: 1px solid #d0d5dd;
+            border-radius: 5px;
+            background: #ffffff;
+            color: #263445;
+        }
+
+        /* Recent Enrolments */
+        #recentTable {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        #recentTable table {
+            width: 100%;
+            min-width: 550px;
+            border-collapse: collapse;
+        }
+
+        #recentTable th,
+        #recentTable td {
+            padding: 13px;
+            text-align: left;
+            border-bottom: 1px solid #e5eaf1;
+            color: #344054;
+        }
+
+        #recentTable th {
+            background: #f4f7fb;
+            color: #172b4d;
+            font-weight: bold;
+        }
+
+        #recentTable tr:hover {
+            background: #f8faff;
+        }
+
+        /* Responsive */
+        @media (max-width: 1000px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .charts-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .app-layout {
+                display: block;
+            }
+
+            .sidebar {
+                display: none;
+                width: 100%;
+                min-width: 0;
+                min-height: auto;
+            }
+
+            .sidebar.active {
+                display: flex;
+            }
+
+            .topbar {
+                padding: 14px;
+                flex-wrap: wrap;
+            }
+
+            .topbar__toggle {
+                display: block;
+            }
+
+            .main-content {
+                padding: 13px;
+            }
+
+            .stats-grid {
+                gap: 10px;
+            }
+
+            .stat-card {
+                padding: 15px;
+            }
+
+            .stat-value {
+                font-size: 23px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body class="app-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar__brand">
+            <span class="brand-name">SMS Portal</span>
+        </div>
+
+        <nav class="sidebar__nav">
+
+            <a href="dashboard.html" class="nav-link active">Dashboard</a>
+            <a href="students.html" class="nav-link">Students</a>
+            <a href="courses.html" class="nav-link">Courses</a>
+            <a href="grades.html" class="nav-link">Grades</a>
+            <a href="attendance.html" class="nav-link">Attendance</a>
+            <a href="library.html" class="nav-link">Library</a>
+            <a href="fees.html" class="nav-link">Fees</a>
+
+        </nav>
+
+        <div class="sidebar__footer">
+            <span id="currentUser" class="user-name">
+                Dr A.J. Fofanah
+            </span>
+
+            <button onclick="logout()" class="btn btn--ghost btn--sm">
+                Logout
+            </button>
+        </div>
+
+    </aside>
+
+    <!-- Application Container -->
+    <div class="app-container">
+
+        <!-- Top Header -->
+        <header class="topbar">
+
+            <button
+                class="topbar__toggle"
+                onclick="toggleSidebar()"
+                aria-label="Menu">
+                Menu
+            </button>
+
+            <div class="topbar__title">
+                <h1>Dashboard</h1>
+                <span class="topbar__breadcrumb">Home / Dashboard</span>
+            </div>
+
+            <div class="topbar__actions">
+                <span class="badge" id="academicYear">2024/2025</span>
+                <div class="avatar" title="Profile">AJ</div>
+            </div>
+
+        </header>
+
+        <!-- Main Dashboard -->
+        <main class="main-content" id="mainContent">
+
+            <!-- KPI Statistics -->
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div>
+                        <div class="stat-value" id="kpiStudents">—</div>
+                        <div class="stat-label">Total Students</div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div>
+                        <div class="stat-value" id="kpiCourses">—</div>
+                        <div class="stat-label">Active Courses</div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div>
+                        <div class="stat-value" id="kpiEnrolments">—</div>
+                        <div class="stat-label">Enrolments</div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div>
+                        <div class="stat-value" id="kpiAtRisk">—</div>
+                        <div class="stat-label">Students At Risk</div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Charts -->
+            <div class="charts-row">
+
+                <div class="card">
+
+                    <div class="card__header">
+                        <span class="card__title">
+                            Enrolments by Department
+                        </span>
+
+                        <select id="chartYear" class="form-control">
+                            <option value="2024/2025">2024/2025</option>
+                            <option value="2023/2024">2023/2024</option>
+                        </select>
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="enrolmentChart"></canvas>
+                    </div>
+
+                </div>
+
+                <div class="card">
+
+                    <div class="card__header">
+                        <span class="card__title">
+                            Grade Distribution
+                        </span>
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="gradeChart"></canvas>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Recent Enrolments -->
+            <div class="card">
+
+                <div class="card__header">
+                    <span class="card__title">Recent Enrolments</span>
+
+                    <a href="students.html" class="btn btn--sm">
+                        View All
+                    </a>
+                </div>
+
+                <div id="recentTable">
+                    Loading...
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <!-- JavaScript -->
+    <script src="js/auth.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/dashboard.js"></script>
+
+</body>
+</html>

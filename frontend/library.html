@@ -1,0 +1,245 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Management | Student Management System</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+
+    <style>
+        body {
+            background: #ffffff;
+            color: #000000;
+            font-family: Arial, sans-serif;
+        }
+
+        .library-page {
+            padding: 20px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .library-page .page-heading {
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #cccccc;
+        }
+
+        .library-page .page-heading h1 {
+            color: #000000;
+            margin-bottom: 8px;
+        }
+
+        .library-page p {
+            color: #000000;
+        }
+
+        .library-page .card {
+            background: #ffffff;
+            border: 1px solid #cccccc;
+            border-radius: 0;
+            padding: 18px;
+            box-shadow: none;
+        }
+
+        .library-toolbar {
+            display: flex;
+            gap: 15px;
+            align-items: end;
+            flex-wrap: wrap;
+        }
+
+        .library-toolbar .form-group {
+            flex: 1;
+            min-width: 180px;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-label {
+            font-size: 14px;
+            font-weight: bold;
+            color: #000000;
+        }
+
+        .form-control {
+            width: 100%;
+            box-sizing: border-box;
+            min-height: 40px;
+            padding: 9px;
+            border: 1px solid #999999;
+            border-radius: 0;
+            background: #ffffff;
+            color: #000000;
+        }
+
+        button, .btn {
+            padding: 9px 15px;
+            background: #ffffff;
+            color: #000000;
+            border: 1px solid #000000;
+            border-radius: 0;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        button:hover, .btn:hover {
+            background: #eeeeee;
+        }
+
+        .library-table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .library-table-wrapper table {
+            width: 100%;
+            min-width: 600px;
+            border-collapse: collapse;
+        }
+
+        .library-table-wrapper th,
+        .library-table-wrapper td {
+            padding: 12px;
+            text-align: left;
+            border: 1px solid #cccccc;
+            color: #000000;
+        }
+
+        .library-table-wrapper th {
+            background: #eeeeee;
+            font-weight: bold;
+        }
+
+        .library-table-wrapper input,
+        .library-table-wrapper select {
+            padding: 7px;
+            border: 1px solid #999999;
+            background: #ffffff;
+            color: #000000;
+        }
+
+        .library-message {
+            padding: 25px;
+            text-align: center;
+            color: #000000;
+        }
+
+        .library-error {
+            color: #000000;
+            font-weight: bold;
+        }
+
+        .library-status {
+            margin-top: 12px;
+            color: #000000;
+            font-size: 14px;
+        }
+
+        @media (max-width: 600px) {
+            .library-page {
+                padding: 12px;
+            }
+
+            .library-toolbar {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            .library-toolbar .form-group,
+            .library-toolbar button {
+                width: 100%;
+                box-sizing: border-box;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<main class="library-page">
+
+    <!-- Page Heading -->
+    <header class="page-heading">
+        <h1>Library Management</h1>
+        <p>
+            Manage books, search the catalogue and monitor overdue loans.
+        </p>
+    </header>
+
+    <!-- Search and Filter Section -->
+    <section class="card" style="margin-bottom:20px;">
+
+        <div class="library-toolbar">
+
+            <div class="form-group">
+                <label class="form-label" for="bookSearch">
+                    Search Books
+                </label>
+
+                <input
+                    type="search"
+                    id="bookSearch"
+                    class="form-control"
+                    placeholder="Title, author, or ISBN..."
+                >
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="bookCategory">
+                    Category
+                </label>
+
+                <select id="bookCategory" class="form-control">
+                    <option value="">All Categories</option>
+                    <option value="Computing">Computing</option>
+                    <option value="Science">Science</option>
+                    <option value="Business">Business</option>
+                </select>
+            </div>
+
+            <button
+                type="button"
+                id="overdueLoansBtn"
+            >
+                Overdue Loans
+            </button>
+
+        </div>
+
+        <div
+            id="libraryStatus"
+            class="library-status"
+            aria-live="polite">
+        </div>
+
+    </section>
+
+    <!-- Books Catalogue -->
+    <section class="card">
+
+        <h3 style="margin-top:0;">Library Catalogue</h3>
+
+        <div id="booksTable" class="library-table-wrapper">
+
+            <p class="library-message">
+                Loading library catalogue...
+            </p>
+
+        </div>
+
+    </section>
+
+</main>
+
+<!-- JavaScript -->
+<script src="js/api.js"></script>
+<script src="js/library.js"></script>
+
+</body>
+</html>

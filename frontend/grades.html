@@ -1,0 +1,268 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMS - Grades</title>
+
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <style>
+        body {
+            background: #ffffff;
+            color: #000000;
+            font-family: Arial, sans-serif;
+        }
+
+        .grades-page {
+            padding: 20px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .grades-page .card {
+            background: #ffffff;
+            border: 1px solid #cccccc;
+            padding: 18px;
+            margin-bottom: 20px;
+            border-radius: 0;
+            box-shadow: none;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+            border-bottom: 1px solid #cccccc;
+            padding-bottom: 15px;
+        }
+
+        h2, h3, p, label {
+            color: #000000;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-label {
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .form-control {
+            width: 100%;
+            box-sizing: border-box;
+            min-height: 40px;
+            padding: 9px;
+            border: 1px solid #999999;
+            border-radius: 0;
+            background: #ffffff;
+            color: #000000;
+        }
+
+        .form-control:disabled {
+            background: #eeeeee;
+            cursor: not-allowed;
+        }
+
+        button, .btn {
+            display: inline-block;
+            padding: 9px 15px;
+            background: #ffffff;
+            color: #000000;
+            border: 1px solid #000000;
+            border-radius: 0;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        button:hover, .btn:hover {
+            background: #eeeeee;
+        }
+
+        #gradeEntryTable {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        #gradeEntryTable table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+        }
+
+        #gradeEntryTable th,
+        #gradeEntryTable td {
+            padding: 12px;
+            text-align: left;
+            border: 1px solid #cccccc;
+            color: #000000;
+        }
+
+        #gradeEntryTable th {
+            background: #eeeeee;
+            font-weight: bold;
+        }
+
+        #gradeEntryTable input,
+        #gradeEntryTable select {
+            padding: 7px;
+            border: 1px solid #999999;
+            background: #ffffff;
+            color: #000000;
+            max-width: 100%;
+        }
+
+        .grade-sheet-empty {
+            text-align: center;
+            padding: 35px 20px;
+        }
+
+        @media (max-width: 600px) {
+            .grades-page {
+                padding: 12px;
+            }
+
+            .grades-page .card {
+                padding: 12px;
+            }
+
+            .page-header {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<main class="grades-page">
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div>
+            <h2>Grades</h2>
+            <p>Enter, manage and review student assessment grades</p>
+        </div>
+
+        <a href="dashboard.html" class="btn">
+            Back to Dashboard
+        </a>
+    </div>
+
+    <!-- Grade Statistics -->
+    <div class="stats">
+
+        <div class="card">
+            <p>Selected Course</p>
+            <h3 id="gradeSelectedCourse">—</h3>
+        </div>
+
+        <div class="card">
+            <p>Selected Assessment</p>
+            <h3 id="gradeSelectedAssessment">—</h3>
+        </div>
+
+        <div class="card">
+            <p>Grade Sheet Status</p>
+            <h3 id="gradeSheetStatus">Not loaded</h3>
+        </div>
+
+    </div>
+
+    <!-- Grade Entry -->
+    <section class="card">
+
+        <div style="margin-bottom: 20px;">
+            <h3>Grade Entry</h3>
+            <p>Select a course and assessment to load the student grade sheet.</p>
+        </div>
+
+        <div style="display:grid;
+                    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+                    gap:15px;">
+
+            <div class="form-group">
+                <label for="gradeCourse" class="form-label">
+                    Select Course
+                </label>
+
+                <select id="gradeCourse" class="form-control">
+                    <option value="">Loading courses...</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="gradeAssessment" class="form-label">
+                    Select Assessment
+                </label>
+
+                <select id="gradeAssessment" class="form-control" disabled>
+                    <option value="">Select a course first</option>
+                </select>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Student Grade Sheet -->
+    <div style="display:flex;
+                justify-content:space-between;
+                align-items:center;
+                gap:10px;
+                flex-wrap:wrap;
+                margin-bottom:15px;">
+
+        <div>
+            <h3>Student Grade Sheet</h3>
+            <p>Student marks and assessment results</p>
+        </div>
+
+        <span id="gradeStudentCount">
+            No grade sheet loaded
+        </span>
+
+    </div>
+
+    <!-- Grade Table -->
+    <section class="card">
+
+        <div id="gradeEntryTable">
+
+            <div class="grade-sheet-empty">
+                <h3>No Grade Sheet Loaded</h3>
+
+                <p>
+                    Select a course and assessment above
+                    to load the grade sheet.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script src="js/api.js"></script>
+<script src="js/grades.js"></script>
+
+</body>
+</html>

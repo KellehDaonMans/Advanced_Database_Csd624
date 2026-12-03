@@ -1,0 +1,233 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fees Management | Student Management System</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+
+    <style>
+        body {
+            background: #ffffff;
+            color: #000000;
+            font-family: Arial, sans-serif;
+        }
+
+        .fees-page {
+            padding: 20px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .fees-heading {
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #cccccc;
+        }
+
+        .fees-heading h1 {
+            color: #000000;
+            margin-bottom: 8px;
+        }
+
+        .fees-heading p {
+            color: #000000;
+        }
+
+        .fees-page .card {
+            background: #ffffff;
+            border: 1px solid #cccccc;
+            border-radius: 0;
+            padding: 18px;
+            box-shadow: none;
+        }
+
+        .fees-search {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .fees-search .form-group {
+            flex: 1;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-label {
+            font-size: 14px;
+            font-weight: bold;
+            color: #000000;
+        }
+
+        .form-control {
+            width: 100%;
+            box-sizing: border-box;
+            min-height: 40px;
+            padding: 9px;
+            border: 1px solid #999999;
+            border-radius: 0;
+            background: #ffffff;
+            color: #000000;
+        }
+
+        .fees-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .fees-summary-item {
+            padding: 16px;
+            background: #ffffff;
+            border: 1px solid #cccccc;
+            border-radius: 0;
+        }
+
+        .fees-summary-item p {
+            margin: 0 0 8px;
+            color: #000000;
+            font-size: 14px;
+        }
+
+        .fees-summary-item strong {
+            font-size: 20px;
+            color: #000000;
+        }
+
+        .fees-message {
+            padding: 25px;
+            text-align: center;
+            color: #000000;
+        }
+
+        .fees-error {
+            color: #000000;
+            font-weight: bold;
+        }
+
+        #feeStudentResult table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+        }
+
+        #feeStudentResult th,
+        #feeStudentResult td {
+            padding: 12px;
+            text-align: left;
+            border: 1px solid #cccccc;
+            color: #000000;
+        }
+
+        #feeStudentResult th {
+            background: #eeeeee;
+            font-weight: bold;
+        }
+
+        #feeSearchStatus {
+            color: #000000;
+            font-size: 14px;
+            margin: 0;
+        }
+
+        button, .btn {
+            padding: 9px 15px;
+            background: #ffffff;
+            color: #000000;
+            border: 1px solid #000000;
+            border-radius: 0;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        button:hover, .btn:hover {
+            background: #eeeeee;
+        }
+
+        @media (max-width: 600px) {
+            .fees-page {
+                padding: 12px;
+            }
+
+            .fees-search {
+                flex-direction: column;
+            }
+
+            .fees-page .card {
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<main class="fees-page">
+
+    <!-- Page Heading -->
+    <header class="fees-heading">
+        <h1>Fees Management</h1>
+
+        <p>
+            Search students to view fee assessments,
+            payments and outstanding balances.
+        </p>
+    </header>
+
+    <!-- Student Search -->
+    <section class="card" style="margin-bottom:20px;">
+
+        <div class="fees-search">
+
+            <div class="form-group">
+                <label class="form-label" for="feeStudentSearch">
+                    Search Student
+                </label>
+
+                <input
+                    type="search"
+                    id="feeStudentSearch"
+                    class="form-control"
+                    placeholder="Search student by name or number..."
+                    autocomplete="off"
+                >
+            </div>
+
+        </div>
+
+        <p
+            id="feeSearchStatus"
+            aria-live="polite">
+        </p>
+
+    </section>
+
+    <!-- Student Fee Results -->
+    <section id="feeStudentResult">
+
+        <div class="card">
+
+            <p class="fees-message">
+                Enter a student's name or student number
+                to view their fees.
+            </p>
+
+        </div>
+
+    </section>
+
+</main>
+
+<!-- JavaScript -->
+<script src="js/api.js"></script>
+<script src="js/fees.js"></script>
+
+</body>
+</html>
