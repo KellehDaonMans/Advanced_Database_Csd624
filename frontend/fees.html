@@ -10,44 +10,60 @@
     <link rel="stylesheet" href="css/dashboard.css">
 
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
         body {
-            background: #ffffff;
-            color: #000000;
+            margin: 0;
+            background: #f5f6f8;
+            color: #222;
             font-family: Arial, sans-serif;
         }
 
         .fees-page {
-            padding: 20px;
-            max-width: 1200px;
+            padding: 25px;
+            max-width: 1250px;
             margin: auto;
         }
 
         .fees-heading {
             margin-bottom: 25px;
-            padding-bottom: 15px;
-            border-bottom: 1px solid #cccccc;
+            padding-bottom: 18px;
+            border-bottom: 1px solid #ddd;
         }
 
         .fees-heading h1 {
-            color: #000000;
-            margin-bottom: 8px;
+            color: #222;
+            margin: 0 0 8px;
+            font-size: 25px;
         }
 
         .fees-heading p {
-            color: #000000;
+            color: #666;
+            font-size: 14px;
+            line-height: 1.5;
         }
 
         .fees-page .card {
-            background: #ffffff;
-            border: 1px solid #cccccc;
-            border-radius: 0;
-            padding: 18px;
-            box-shadow: none;
+            background: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 7px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.03);
+        }
+
+        .fees-page h3 {
+            color: #292929;
+            font-size: 17px;
+            margin: 0 0 15px;
         }
 
         .fees-search {
             display: flex;
-            gap: 12px;
+            gap: 15px;
+            align-items: end;
             margin-bottom: 16px;
         }
 
@@ -61,107 +77,153 @@
 
         .form-label {
             font-size: 14px;
-            font-weight: bold;
-            color: #000000;
+            font-weight: 600;
+            color: #333;
         }
 
         .form-control {
             width: 100%;
-            box-sizing: border-box;
-            min-height: 40px;
-            padding: 9px;
-            border: 1px solid #999999;
-            border-radius: 0;
-            background: #ffffff;
-            color: #000000;
+            min-height: 42px;
+            padding: 10px 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            background: #fff;
+            color: #222;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .form-control:focus {
+            border-color: #777;
+            box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.05);
         }
 
         .fees-summary {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-            gap: 12px;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
             margin-bottom: 20px;
         }
 
         .fees-summary-item {
-            padding: 16px;
-            background: #ffffff;
-            border: 1px solid #cccccc;
-            border-radius: 0;
+            padding: 18px;
+            background: #fff;
+            border: 1px solid #e0e0e0;
+            border-top: 3px solid #b8b8b8;
+            border-radius: 6px;
         }
 
         .fees-summary-item p {
-            margin: 0 0 8px;
-            color: #000000;
-            font-size: 14px;
+            margin: 0 0 10px;
+            color: #666;
+            font-size: 13px;
         }
 
         .fees-summary-item strong {
-            font-size: 20px;
-            color: #000000;
+            font-size: 22px;
+            color: #222;
         }
 
         .fees-message {
-            padding: 25px;
+            padding: 40px 20px;
             text-align: center;
-            color: #000000;
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
         }
 
         .fees-error {
-            color: #000000;
-            font-weight: bold;
+            color: #333;
+            font-weight: 600;
+        }
+
+        #feeStudentResult {
+            width: 100%;
+        }
+
+        #feeStudentResult .card {
+            overflow-x: auto;
         }
 
         #feeStudentResult table {
             width: 100%;
             border-collapse: collapse;
-            min-width: 600px;
+            min-width: 650px;
         }
 
         #feeStudentResult th,
         #feeStudentResult td {
-            padding: 12px;
+            padding: 13px 14px;
             text-align: left;
-            border: 1px solid #cccccc;
-            color: #000000;
+            border-bottom: 1px solid #e5e5e5;
+            color: #333;
+            font-size: 14px;
         }
 
         #feeStudentResult th {
-            background: #eeeeee;
-            font-weight: bold;
+            background: #f3f3f3;
+            font-weight: 600;
+            border-top: 1px solid #ddd;
+        }
+
+        #feeStudentResult tr:hover td {
+            background: #fafafa;
         }
 
         #feeSearchStatus {
-            color: #000000;
-            font-size: 14px;
+            color: #555;
+            font-size: 13px;
             margin: 0;
         }
 
-        button, .btn {
-            padding: 9px 15px;
-            background: #ffffff;
-            color: #000000;
-            border: 1px solid #000000;
-            border-radius: 0;
+        button,
+        .btn {
+            display: inline-block;
+            padding: 10px 18px;
+            background: #172b4d;
+            color: #fff;
+            border: 1px solid #172b4d;
+            border-radius: 5px;
+            font-size: 14px;
+            font-weight: 600;
             cursor: pointer;
             text-decoration: none;
+            transition: background 0.2s ease;
         }
 
-        button:hover, .btn:hover {
-            background: #eeeeee;
+        button:hover,
+        .btn:hover {
+            background: #243f68;
+            border-color: #243f68;
+            color: #fff;
+        }
+
+        button:focus-visible,
+        .btn:focus-visible {
+            outline: 2px solid #172b4d;
+            outline-offset: 3px;
         }
 
         @media (max-width: 600px) {
             .fees-page {
-                padding: 12px;
+                padding: 15px;
             }
 
             .fees-search {
                 flex-direction: column;
+                align-items: stretch;
             }
 
             .fees-page .card {
-                padding: 12px;
+                padding: 15px;
+            }
+
+            .fees-heading h1 {
+                font-size: 22px;
+            }
+
+            .fees-summary {
+                grid-template-columns: 1fr;
             }
         }
     </style>
@@ -182,20 +244,22 @@
     </header>
 
     <!-- Student Search -->
-    <section class="card" style="margin-bottom:20px;">
+    <section class="card">
+
+        <h3>Search Student Fees</h3>
 
         <div class="fees-search">
 
             <div class="form-group">
                 <label class="form-label" for="feeStudentSearch">
-                    Search Student
+                    Student Name or Student Number
                 </label>
 
                 <input
                     type="search"
                     id="feeStudentSearch"
                     class="form-control"
-                    placeholder="Search student by name or number..."
+                    placeholder="Enter student name or number..."
                     autocomplete="off"
                 >
             </div>
@@ -216,7 +280,8 @@
 
             <p class="fees-message">
                 Enter a student's name or student number
-                to view their fees.
+                to view their fee assessments, payments
+                and outstanding balances.
             </p>
 
         </div>
